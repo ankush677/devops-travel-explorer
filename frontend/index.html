@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Travel Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">✈️ Travel<span>Explorer</span></a>
+      <nav class="nav-links">
+        <a href="#explore">Explore</a>
+        <a href="#favorites">Favorites</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Discover Your Next Adventure</h1>
+      <p>Explore mountains, beaches, cities and forests from around the world.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search destinations... e.g. Tokyo" />
+        <button id="searchBtn">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explore section -->
+  <main>
+    <section id="explore" class="section">
+      <div class="section-header">
+        <h2>Popular Destinations</h2>
+        <p>Handpicked places that will take your breath away</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="mountains">Mountains</button>
+        <button class="filter-btn" data-category="beaches">Beaches</button>
+        <button class="filter-btn" data-category="cities">Cities</button>
+        <button class="filter-btn" data-category="forests">Forests</button>
+      </div>
+      <div class="grid" id="destinationGrid">
+        <!-- Destination cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- Favorites section -->
+    <section id="favorites" class="section alt-bg">
+      <div class="section-header">
+        <h2>Your Favorites</h2>
+        <p>Places you've saved to visit someday</p>
+      </div>
+      <div class="grid" id="favoritesGrid">
+        <p class="empty-msg" id="emptyFavMsg">No favorites yet — start exploring above!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Travel Explorer. Built with HTML, CSS, JS &amp; Express.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="YouTube">▶️</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

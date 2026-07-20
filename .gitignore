@@ -1,0 +1,15 @@
+# Node dependencies
+backend/node_modules/
+
+# Docker
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+
+# VS Code
+.vscode/

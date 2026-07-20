@@ -1,0 +1,8 @@
+services:
+  travel-explorer:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "3000:3000"
+    restart: always
