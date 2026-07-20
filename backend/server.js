@@ -1,6 +1,3 @@
-// server.js — Express backend for Travel Explorer
-// Lives in /backend, serves static files from the sibling /frontend folder.
-
 const express = require('express');
 const path = require('path');
 
@@ -9,10 +6,10 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// Serve the frontend folder (sibling to /backend) as static files
+
 app.use(express.static(path.join(__dirname, 'frontend')));
 
-// ---------- In-memory "database" ----------
+
 const destinations = [
   { id: 1, name: 'Swiss Alps', category: 'mountains', country: 'Switzerland',
     image: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=800',
@@ -40,11 +37,9 @@ const destinations = [
     description: 'Dense pines, fairy-tale villages, quiet trails.' },
 ];
 
-let favorites = []; // stores destination IDs
+let favorites = []; 
 
-// ---------- API routes ----------
 
-// GET all destinations (optional ?search=)
 app.get('/api/destinations', (req, res) => {
   const search = (req.query.search || '').toLowerCase();
   const result = search
@@ -53,13 +48,12 @@ app.get('/api/destinations', (req, res) => {
   res.json(result);
 });
 
-// GET all favorites (full destination objects)
+
 app.get('/api/favorites', (req, res) => {
   const favDestinations = destinations.filter(d => favorites.includes(d.id));
   res.json(favDestinations);
 });
 
-// POST add a favorite
 app.post('/api/favorites/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!destinations.some(d => d.id === id)) {
@@ -69,14 +63,13 @@ app.post('/api/favorites/:id', (req, res) => {
   res.json({ favorites });
 });
 
-// DELETE remove a favorite
 app.delete('/api/favorites/:id', (req, res) => {
   const id = Number(req.params.id);
   favorites = favorites.filter(favId => favId !== id);
   res.json({ favorites });
 });
 
-// Fallback: any non-API route serves index.html (safe with plain static site too)
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
